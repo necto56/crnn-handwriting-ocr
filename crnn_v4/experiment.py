@@ -3,7 +3,7 @@ import sys, cv2, json, time
 
 OUT = Path(__file__).resolve().parent
 PROJECT = OUT.parent
-sys.path.insert(0, str(PROJECT / "2_language_model"))
+sys.path.insert(0, str(PROJECT / "crnn_v3"))
 from language import (
     BASE,
     load_weights,
@@ -142,7 +142,7 @@ if __name__ == "__main__":
     print(grid, chosen, time.perf_counter() - start)
     rows = [
         json.loads(s)
-        for s in (PROJECT / "2_language_model/predictions.jsonl").read_text("utf8").splitlines()
+        for s in (PROJECT / "crnn_v3/predictions.jsonl").read_text("utf8").splitlines()
     ]
     inputs = [prepare(PROJECT / r["path"]) for r in rows]
     print("test trimmed", sum(x[2] for x in inputs))

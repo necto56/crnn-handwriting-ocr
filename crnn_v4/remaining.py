@@ -16,7 +16,7 @@ logging.set_verbosity_error()
 def main():
     old = [
         json.loads(s)
-        for s in (PROJECT / "2_language_model/predictions.jsonl").read_text("utf8").splitlines()
+        for s in (PROJECT / "crnn_v3/predictions.jsonl").read_text("utf8").splitlines()
     ]
     used = {r["dataset_idx"]: r for r in old}
     rows = []

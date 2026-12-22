@@ -2,7 +2,7 @@
 
 **CRNN v4** преобразует изображение строки русского рукописного текста в последовательность символов. Свёрточные слои выделяют признаки изображения, двунаправленная LSTM учитывает контекст, а декодер CTC и языковая модель выбирают итоговую строку.
 
-[Код CRNN v4](3_recognition/) · [Релиз v4.0](https://github.com/necto56/crnn-handwriting-ocr/releases/tag/v4.0) · [Результаты экспериментов](3_recognition/summary_with_hukyl.csv)
+[Код CRNN v4](crnn_v4/) · [Релиз v4.0](https://github.com/necto56/crnn-handwriting-ocr/releases/tag/v4.0) · [Результаты экспериментов](crnn_v4/summary_with_hukyl.csv)
 
 ## Сравнение с TrOCR
 
@@ -28,38 +28,38 @@
 
 | Каталог | Назначение |
 |---|---|
-| [1_training](1_training/) | Архитектура сети и обучение весов, используемых в v4 |
-| [2_language_model](2_language_model/) | Языковая модель русского языка и поиск по префиксам CTC |
-| [3_recognition](3_recognition/) | Обработка изображений, распознавание, сравнение с TrOCR и проверка метрик |
+| [crnn_v4](crnn_v4/) | Обработка изображений, распознавание, сравнение с TrOCR и проверка метрик |
+| [crnn_v3](crnn_v3/) | Языковая модель русского языка и поиск по префиксам CTC |
+| [crnn_v2](crnn_v2/) | Архитектура сети и обучение весов, используемых в v4 |
 
-Для распознавания в v4 используйте [3_recognition/predict.py](3_recognition/predict.py). Зависимости перечислены в [3_recognition/requirements.txt](3_recognition/requirements.txt).
+Для распознавания в v4 используйте [crnn_v4/predict.py](crnn_v4/predict.py). Зависимости перечислены в [crnn_v4/requirements.txt](crnn_v4/requirements.txt).
 
 ## Проверка без GPU
 
 Из корня репозитория запустите на Python 3.10 или новее
 
-    python 3_recognition/check_results.py
+    python crnn_v4/check_results.py
 
-Скрипт сверяет индексы и пересчитывает проценты для трёх моделей по [числу правок на каждой строке](3_recognition/edits.csv) и [сводной таблице](3_recognition/summary_with_hukyl.csv). Для CER сумма расстояний Левенштейна делится на общее число символов эталона, для WER подсчёт идёт по словам. Повторные пробелы сворачиваются, «ё» заменяется на «е» с сохранением регистра.
+Скрипт сверяет индексы и пересчитывает проценты для трёх моделей по [числу правок на каждой строке](crnn_v4/edits.csv) и [сводной таблице](crnn_v4/summary_with_hukyl.csv). Для CER сумма расстояний Левенштейна делится на общее число символов эталона, для WER подсчёт идёт по словам. Повторные пробелы сворачиваются, «ё» заменяется на «е» с сохранением регистра.
 
-Для пересчёта самих расстояний поместите predictions.jsonl, remaining.jsonl и hukyl_remaining.jsonl из исследовательского архива в 3_recognition и выполните в рабочей копии
+Для пересчёта самих расстояний поместите predictions.jsonl, remaining.jsonl и hukyl_remaining.jsonl из исследовательского архива в crnn_v4 и выполните в рабочей копии
 
-    python 3_recognition/verify.py
-    python 3_recognition/verify_hukyl.py
+    python crnn_v4/verify.py
+    python crnn_v4/verify_hukyl.py
 
 Эти команды перезаписывают таблицы. Изображения и тексты строк в репозиторий не включены.
 
 ## Запуск с локальными ресурсами
 
-Сохранены [обучение v2](1_training/train_v2.py), [языковая модель и декодер](2_language_model/language.py), [обработка строк](3_recognition/experiment.py) и скрипты сравнения remaining.py и hukyl_remaining.py. Для публикации из исходных скриптов выделены используемые в v4 функции. Геометрия входа и расчёт метрик вынесены в автономные функции по описанию эксперимента.
+Сохранены [обучение v2](crnn_v2/train_v2.py), [языковая модель и декодер](crnn_v3/language.py), [обработка строк](crnn_v4/experiment.py) и скрипты сравнения remaining.py и hukyl_remaining.py. Для публикации из исходных скриптов выделены используемые в v4 функции. Геометрия входа и расчёт метрик вынесены в автономные функции по описанию эксперимента.
 
-Для распознавания нужны CUDA, совместимая сборка PyTorch, 1_training/best.pt, 1_training/split.json, 2_language_model/corpus.txt и словарь 2_language_model/deps/wordfreq/data/large_ru.msgpack.gz. Эти ресурсы поставляются отдельно от кода и в Git отсутствуют.
+Для распознавания нужны CUDA, совместимая сборка PyTorch, crnn_v2/best.pt, crnn_v2/split.json, crnn_v3/corpus.txt и словарь crnn_v3/deps/wordfreq/data/large_ru.msgpack.gz. Эти ресурсы поставляются отдельно от кода и в Git отсутствуют.
 
-    python -m pip install -r 3_recognition/requirements.txt
-    python 3_recognition/predict.py data/test/test1058.png
+    python -m pip install -r crnn_v4/requirements.txt
+    python crnn_v4/predict.py data/test/test1058.png
 
-Для обучения нужны подготовленные массивы images*.npy и split.json в 1_training без существующего best.pt. Создание этих массивов в поставку не входит. Для повторения сравнения дополнительно нужны исходные данные в data, 2_language_model/predictions.jsonl и кэш обеих моделей TrOCR. Исходные пути в JSONL записаны для Windows. Порядок запуска в отдельной копии проекта
+Для обучения нужны подготовленные массивы images*.npy и split.json в crnn_v2 без существующего best.pt. Создание этих массивов в поставку не входит. Для повторения сравнения дополнительно нужны исходные данные в data, crnn_v3/predictions.jsonl и кэш обеих моделей TrOCR. Исходные пути в JSONL записаны для Windows. Порядок запуска в отдельной копии проекта
 
-    python 3_recognition/experiment.py
-    python 3_recognition/remaining.py
-    python 3_recognition/hukyl_remaining.py
+    python crnn_v4/experiment.py
+    python crnn_v4/remaining.py
+    python crnn_v4/hukyl_remaining.py

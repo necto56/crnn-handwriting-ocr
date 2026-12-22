@@ -1,0 +1,9 @@
+torch>=2.1
+torchvision
+opencv-python
+numpy
+rapidfuzz
+msgpack
+Pillow
+transformers>=4.40,<5
+sentencepiece

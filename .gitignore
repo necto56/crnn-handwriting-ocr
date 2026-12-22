@@ -16,10 +16,10 @@ checkpoints/
 runs/
 wandb/
 .DS_Store
-crnn_v*/**/*.jsonl
-crnn_v*/**/*.npy
-crnn_v*/split.json
-crnn_v3/corpus.txt
-crnn_v3/deps/
-crnn_v4/vision/
+[123]_*/**/*.jsonl
+[123]_*/**/*.npy
+[123]_*/split.json
+2_language_model/corpus.txt
+2_language_model/deps/
+3_recognition/vision/
 .cuda_v2/

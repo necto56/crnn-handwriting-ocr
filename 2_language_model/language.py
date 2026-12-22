@@ -5,7 +5,7 @@ import torch
 from rapidfuzz.distance import Levenshtein
 
 ROOT = Path(__file__).resolve().parent
-BASE = ROOT.parent / "crnn_v2"
+BASE = ROOT.parent / "1_training"
 sys.path.insert(0, str(BASE))
 from train_v2 import CRNNv2
 

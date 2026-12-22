@@ -32,7 +32,7 @@
 | [crnn_v3](crnn_v3/) | Языковая модель русского языка и поиск по префиксам CTC |
 | [crnn_v2](crnn_v2/) | Архитектура сети и обучение весов, используемых в v4 |
 
-Для распознавания в v4 используйте [crnn_v4/predict.py](crnn_v4/predict.py). Скрипты в корне относятся к [базовой версии v1.0](https://github.com/necto56/crnn-handwriting-ocr/tree/v1.0#readme).
+Для распознавания в v4 используйте [crnn_v4/predict.py](crnn_v4/predict.py). Зависимости перечислены в [crnn_v4/requirements.txt](crnn_v4/requirements.txt).
 
 ## Проверка без GPU
 
